@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Democracy Hub India</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;line-height:1.6}
+nav{position:sticky;top:0;background:#000080;color:#fff;padding:12px;display:flex;justify-content:center;gap:20px;z-index:1000}
+nav a{color:white;text-decoration:none}
+.hero{background:linear-gradient(135deg,#ff9933,#ffffff,#138808);padding:90px 20px;text-align:center}
+section{padding:50px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{padding:20px;border:1px solid #ddd;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;text-align:center}
+.stat{padding:20px;background:#f4f4f4;border-radius:10px}
+footer{background:#000080;color:#fff;text-align:center;padding:20px}
+button{padding:10px 15px;cursor:pointer}
+.dark{background:#121212;color:#fff}
+.dark .card,.dark .stat{background:#222;color:#fff}
+#topBtn{position:fixed;bottom:20px;right:20px;display:none}
+input,textarea{width:100%;padding:10px;margin:5px 0}
+</style>
+</head>
+<body>
+<nav>
+<a href="#about">About</a>
+<a href="#gov">Government</a>
+<a href="#rights">Rights</a>
+<a href="#quiz">Quiz</a>
+<a href="#contact">Contact</a>
+<button onclick="toggleTheme()">🌙</button>
+</nav>
+
+<div class="hero">
+<h1>Democracy Hub India</h1>
+<p>Understanding Politics, Governance & Elections</p>
+<h3 id="clock"></h3>
+</div>
+
+<section id="about">
+<h2>About Indian Politics</h2>
+<p>India is the world's largest democracy. Citizens elect representatives to govern the nation through a parliamentary system.</p>
+</section>
+
+<section>
+<h2>Statistics</h2>
+<div class="stats">
+<div class="stat"><h2>28</h2><p>States</p></div>
+<div class="stat"><h2>8</h2><p>Union Territories</p></div>
+<div class="stat"><h2>543</h2><p>Lok Sabha Seats</p></div>
+<div class="stat"><h2>245</h2><p>Rajya Sabha Seats</p></div>
+</div>
+</section>
+
+<section id="gov">
+<h2>Government Structure</h2>
+<div class="cards">
+<div class="card"><h3>President</h3></div>
+<div class="card"><h3>Prime Minister</h3></div>
+<div class="card"><h3>Parliament</h3></div>
+<div class="card"><h3>Judiciary</h3></div>
+</div>
+</section>
+
+<section id="rights">
+<h2>Fundamental Rights</h2>
+<div class="cards">
+<div class="card">Right to Equality</div>
+<div class="card">Right to Freedom</div>
+<div class="card">Right to Education</div>
+<div class="card">Constitutional Remedies</div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>Political Quiz</h2>
+<p>Minimum voting age in India?</p>
+<label><input type="radio" name="q" value="16">16</label><br>
+<label><input type="radio" name="q" value="18">18</label><br>
+<label><input type="radio" name="q" value="21">21</label><br><br>
+<button onclick="checkQuiz()">Submit</button>
+<p id="result"></p>
+</section>
+
+<section id="contact">
+<h2>Contact Form</h2>
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button>Send</button>
+</section>
+
+<button id="topBtn" onclick="window.scrollTo(0,0)">⬆ Top</button>
+
+<footer>
+<p>© 2026 Democracy Hub India</p>
+<p>Developed By Bhimraj Vedant</p>
+</footer>
+
+<script>
+function toggleTheme(){document.body.classList.toggle('dark');}
+setInterval(()=>{
+document.getElementById('clock').innerHTML=new Date().toLocaleString();
+},1000);
+
+function checkQuiz(){
+let a=document.querySelector('input[name="q"]:checked');
+document.getElementById('result').innerHTML=
+a && a.value==="18" ? "Correct Answer!" : "Try Again!";
+}
+window.onscroll=function(){
+document.getElementById('topBtn').style.display=window.scrollY>300?'block':'none';
+}
+</script>
+</body>
+</html>
